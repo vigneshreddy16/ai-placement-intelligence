@@ -1,6 +1,8 @@
+import os
 from functools import lru_cache
 from typing import List
 
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -49,6 +51,21 @@ class Settings(BaseSettings):
     RATE_LIMIT_REQUESTS_PER_MINUTE: int = 120
     DEMO_SEED_ON_STARTUP: bool = True
     ENABLE_IN_APP_REMINDER_LOOP: bool = False
+
+    @model_validator(mode="after")
+    def _apply_vercel_defaults(self) -> "Settings":
+        vercel_host = os.environ.get("VERCEL_PROJECT_PRODUCTION_URL") or os.environ.get("VERCEL_URL")
+        if vercel_host:
+            origin = f"https://{vercel_host}"
+            if self.FRONTEND_URL == "http://localhost:5173":
+                self.FRONTEND_URL = origin
+            if self.BACKEND_URL == "http://localhost:8000":
+                self.BACKEND_URL = origin
+            if self.GOOGLE_REDIRECT_URI == "http://localhost:8000/api/integrations/gmail/callback":
+                self.GOOGLE_REDIRECT_URI = f"{origin}/api/integrations/gmail/callback"
+            if origin not in self.CORS_ORIGINS:
+                self.CORS_ORIGINS = f"{self.CORS_ORIGINS},{origin}"
+        return self
 
     @property
     def cors_origins_list(self) -> List[str]:

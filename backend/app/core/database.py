@@ -1,3 +1,4 @@
+import os
 from typing import Generator
 
 from sqlalchemy import create_engine
@@ -7,6 +8,8 @@ from app.core.config import settings
 
 
 def normalize_database_url(url: str) -> str:
+    if os.environ.get("VERCEL") and url == "sqlite:///./placement_dev.db":
+        return "sqlite:////tmp/placement_dev.db"
     if url.startswith("postgres://"):
         return "postgresql+psycopg://" + url[len("postgres://") :]
     if url.startswith("postgresql://") and "+psycopg" not in url:
