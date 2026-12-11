@@ -1,0 +1,9 @@
+[project]
+name = "ai-placement-intelligence"
+version = "1.0.0"
+description = "AI-Powered Placement Intelligence backend"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
