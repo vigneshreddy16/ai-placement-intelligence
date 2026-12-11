@@ -37,6 +37,23 @@ A full-stack, AI-powered placement assistant built around a **Forward-and-Forget
    ```
 3. Open the web app at `http://localhost:3000` and API docs at `http://localhost:8000/docs`.
 
+## Global Deployment (Render + Vercel)
+
+### Backend + PostgreSQL on Render
+This repo includes [`render.yaml`](render.yaml) (Render Blueprint) which provisions:
+- `placement-db` (Managed PostgreSQL)
+- `ai-placement-intelligence-api` (FastAPI + Alembic migrations + in-app reminder scheduler)
+- `ai-placement-intelligence-web` (optional Render Static Site)
+
+1. In Render Dashboard, click **New + -> Blueprint** and connect `vigneshreddy16/ai-placement-intelligence`.
+2. Copy the deployed backend URL (e.g., `https://ai-placement-intelligence-api.onrender.com`).
+
+### Frontend on Vercel
+This repo includes [`frontend/vercel.json`](frontend/vercel.json) for SPA client-side routing:
+1. Import `vigneshreddy16/ai-placement-intelligence` in Vercel with **Root Directory** set to `frontend`.
+2. Set environment variable `VITE_API_BASE_URL=https://ai-placement-intelligence-api.onrender.com/api`.
+3. Update `CORS_ORIGINS` and `FRONTEND_URL` on Render to your `https://<your-app>.vercel.app` URL.
+
 ## Local Development (Without Docker)
 
 ### Backend

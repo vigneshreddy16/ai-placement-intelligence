@@ -48,6 +48,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440
     RATE_LIMIT_REQUESTS_PER_MINUTE: int = 120
     DEMO_SEED_ON_STARTUP: bool = True
+    ENABLE_IN_APP_REMINDER_LOOP: bool = False
 
     @property
     def cors_origins_list(self) -> List[str]:

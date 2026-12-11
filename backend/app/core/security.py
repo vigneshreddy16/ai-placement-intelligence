@@ -62,7 +62,8 @@ def _get_fernet() -> Fernet:
         try:
             return Fernet(raw.encode("utf-8"))
         except Exception:
-            pass
+            digest = hashlib.sha256(raw.encode("utf-8")).digest()
+            return Fernet(base64.urlsafe_b64encode(digest))
     # Derive deterministic 32-byte Fernet key from SECRET_KEY when ENCRYPTION_KEY is unset
     digest = hashlib.sha256(settings.SECRET_KEY.encode("utf-8")).digest()
     return Fernet(base64.urlsafe_b64encode(digest))
