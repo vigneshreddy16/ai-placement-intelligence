@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { normalizeApiBase } from '../api';
 import {
   formatDateTime,
   formatOpportunityType,
@@ -40,5 +41,14 @@ describe('frontend utility helpers', () => {
     expect(formatDateTime(null)).toBe('Not specified');
     expect(formatDateTime('not-a-date')).toBe('Invalid date');
     expect(formatDateTime('2026-12-20T12:00:00Z')).not.toBe('Invalid date');
+  });
+
+  it('normalizes VITE_API_BASE_URL for local, Vercel, and Render hostnames', () => {
+    expect(normalizeApiBase(undefined)).toBe('/api');
+    expect(normalizeApiBase('/api')).toBe('/api');
+    expect(normalizeApiBase('ai-placement-intelligence-api.onrender.com')).toBe(
+      'https://ai-placement-intelligence-api.onrender.com/api'
+    );
+    expect(normalizeApiBase('https://api.example.com/api/')).toBe('https://api.example.com/api');
   });
 });

@@ -15,7 +15,18 @@ import type {
 } from '../types';
 
 const TOKEN_KEY = 'placement_intel_token';
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
+
+export function normalizeApiBase(raw: string | undefined): string {
+  const trimmed = (raw || '/api').trim().replace(/\/+$/, '');
+  if (!trimmed || trimmed === '/api') return '/api';
+  const withProto =
+    trimmed.startsWith('http://') || trimmed.startsWith('https://') || trimmed.startsWith('/')
+      ? trimmed
+      : `https://${trimmed}`;
+  return withProto.endsWith('/api') ? withProto : `${withProto}/api`;
+}
+
+const API_BASE = normalizeApiBase(import.meta.env.VITE_API_BASE_URL);
 
 export class ApiError extends Error {
   status: number;
